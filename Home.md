@@ -30,8 +30,6 @@ An example of use:
     
     class BookXMLMessage extends Message
     {
-        /** @var  MySystemBook */
-        private $book;
     
         public function __construct(MySystemBook $book)
         {
