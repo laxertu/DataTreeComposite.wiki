@@ -82,6 +82,8 @@ $xml contains (but in one single line)
 
 Note that formatter defaults to class name when node name is not setted. That's useful when implementing XML protocols. You can define a class for each message or node that occurs several times in different messages. Defining a good public API for them allows you to easily write unit tests.
 
+Let's take a look now to Json formatter:
+
 
 
     $formatter = new JsonFormatter();
