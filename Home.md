@@ -28,7 +28,7 @@ An example of use:
     
     # Let's add wrappers to data tree
     
-    class BookXMLMessage extends Message
+    class BookXMLMessage extends Node
     {
     
         public function __construct(MySystemBook $book)
@@ -42,14 +42,14 @@ An example of use:
     }
     
     
-    class CatalogueXMLMessage extends Message
+    class CatalogueXMLMessage extends NodeList
     {
     
         public function __construct(MySystemCatalogue $catalogue)
         {
             foreach ($catalogue->books as $i => $book)
             {
-                $this->setChild(new BookXMLMessage($book), $i);
+                $this->addTree(new BookXMLMessage($book));
             }
         }
     
@@ -81,3 +81,30 @@ $xml contains (but in one single line)
     </CatalogueXMLMessage>
 
 Note that formatter defaults to class name when node name is not setted. That's useful when implementing XML protocols. You can define a class for each message or node that occurs several times in different messages. Defining a good public API for them allows you to easily write unit tests.
+
+
+
+    $formatter = new JsonFormatter();
+    $json = $formatter->buildContent($xmlCatalogue);
+    echo $json;
+
+$json contains (in one single line):
+
+
+    {"CatalogueXMLMessage":[
+        {
+            "Book":{
+                "title":"Q",
+                "author":"Luther Blisset"
+            }
+        },
+        {
+            "Book":{
+                "title":"The Holy Bible",
+                "author":"Various"
+            }
+        }
+    ]}
+
+
+Note that Json formatter currently do not give support to attributes. In the future attributes treatment will be added by setting some flag to it for modifying behaviour in cases of conflictive node / attribute names (I think)
