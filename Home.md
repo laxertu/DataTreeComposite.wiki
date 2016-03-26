@@ -49,7 +49,7 @@ An example of use:
         {
             foreach ($catalogue->books as $i => $book)
             {
-                $this->addTree(new BookXMLMessage($book));
+                $this->addNode(new BookXMLMessage($book));
             }
         }
     
