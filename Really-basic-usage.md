@@ -46,5 +46,7 @@ Related code:
     $book2->setChildElement('author', 'Various');
     
     $searchResult->addNode($book2);
+    # generate XML
+    $formatter->buildContent($book);
 
 
