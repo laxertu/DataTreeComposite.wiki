@@ -28,7 +28,7 @@ An example of use:
     
     # Let's add wrappers to data tree
     
-    class BookXMLMessage extends Node
+    class BookXMLNode extends Node
     {
     
         public function __construct(MySystemBook $book)
@@ -49,7 +49,7 @@ An example of use:
         {
             foreach ($catalogue->books as $i => $book)
             {
-                $this->addNode(new BookXMLMessage($book));
+                $this->addNode(new BookXMLNode($book));
             }
         }
     
