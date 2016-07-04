@@ -28,15 +28,16 @@ An example of use:
     
     # Let's add wrappers to data tree
     
-    class BookXMLNode extends Node
+    class BookNode extends Node
     {
     
         public function __construct(MySystemBook $book)
         {
             $this->setName('Book');
-            $this->setAttributes(['isbn' => $book->ISBN]);
-            $this->setChild(new MessageElement('title', $book->title), 0);
-            $this->setChild(new MessageElement('author', $book->author), 1);
+
+            $this->addChild(new MessageElement('isbn', $book->ISBN));
+            $this->addChild(new MessageElement('title', $book->title));
+            $this->addChild(new MessageElement('author', $book->author));
         }
     
     }
@@ -49,7 +50,7 @@ An example of use:
         {
             foreach ($catalogue->books as $i => $book)
             {
-                $this->addNode(new BookXMLNode($book));
+                $this->addNode(new BookNode($book));
             }
         }
     
@@ -70,19 +71,21 @@ An example of use:
 $xml contains (but in one single line)
 
        <CatalogueXMLMessage>
-    	<Book isbn="123">
+    	<Book>
+    		<isbn>123</isbn>
     		<title>Q</title>
     		<author>Luther Blisset</author>
     	</Book>
-    	<Book isbn="456">
+    	<Book>
+    		<isbn>456</isbn>
     		<title>The Holy Bible</title>
     		<author>Various</author>
     	</Book>
     </CatalogueXMLMessage>
 
-Note that formatter defaults to class name when node name is not setted. That's useful when implementing XML protocols. You can define a class for each message or node that occurs several times in different messages. Defining a good public API for them allows you to easily write unit tests.
+Note that a DataTree defaults to class name when node name is not setted. That's useful when implementing XML protocols. You can define a class for each node that occurs several times in different messages. Defining a good public API for them allows you to easily write unit tests.
 
-Let's take a look now to Json formatter:
+With JSON formatter:
 
 
 
@@ -96,12 +99,14 @@ $json contains (in one single line):
     {"CatalogueXMLMessage":[
         {
             "Book":{
+                "isbn":"123",
                 "title":"Q",
                 "author":"Luther Blisset"
             }
         },
         {
             "Book":{
+                "isbn":"456",
                 "title":"The Holy Bible",
                 "author":"Various"
             }
@@ -109,4 +114,3 @@ $json contains (in one single line):
     ]}
 
 
-Note that Json formatter currently do not give support to attributes. In the future attributes treatment will be added by setting some flag to it for modifying behaviour in cases of conflictive node / attribute names (I think)
