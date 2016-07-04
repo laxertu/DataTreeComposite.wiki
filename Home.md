@@ -35,9 +35,9 @@ An example of use:
         {
             $this->setName('Book');
 
-            $this->addChild(new MessageElement('isbn', $book->ISBN));
-            $this->addChild(new MessageElement('title', $book->title));
-            $this->addChild(new MessageElement('author', $book->author));
+            $this->setChildElement('isbn', $book->ISBN);
+            $this->setChildElement('title', $book->title);
+            $this->setChildElement('author', $book->author);
         }
     
     }
