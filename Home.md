@@ -83,7 +83,7 @@ $xml contains (but in one single line)
     	</Book>
     </CatalogueXMLMessage>
 
-Note that a DataTree defaults to class name when node name is not setted. That's useful when implementing XML protocols. You can define a class for each node that occurs several times in different messages. Defining a good public API for them allows you to easily write unit tests.
+Note that a DataTree defaults to class name when node name is not setted.
 
 With JSON formatter:
 
