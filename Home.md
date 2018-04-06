@@ -48,7 +48,7 @@ An example of use:
     
         public function __construct(MySystemCatalogue $catalogue)
         {
-            foreach ($catalogue->books as $i => $book)
+            foreach ($catalogue->books as $book)
             {
                 $this->addNode(new BookNode($book));
             }
